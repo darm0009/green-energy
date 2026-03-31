@@ -1,0 +1,182 @@
+/*
+COLOR SCHEME (Hex Values):
+Dark Green (Primary): #2e7d32
+Light Grey (Background): #f4f4f4
+White (Content bg): #ffffff
+Dark Grey (Text): #333333
+Google Blue (Links): #4285f4
+Active Button Green: #4caf50
+*/
+
+:root {
+    --font-serif: 'Merriweather', serif;
+    --font-sans: 'Open Sans', sans-serif;
+}
+
+/* =========================================
+   MOBILE FIRST BASE STYLES (< 30rem)
+   ========================================= */
+
+body {
+    font-family: var(--font-sans);
+    font-size: 0.75rem; /* Required Mobile Font Size */
+    line-height: 1.5;   /* Required Line Height (between 1.4 and 1.6) */
+    color: #333333;
+    background-color: #f4f4f4; /* Background expands across screen */
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-serif);
+}
+
+/* Container limits width and centers content */
+.container {
+    max-width: 60rem; /* Required Max Width */
+    margin: 0 auto;
+    padding: 2rem; /* Required 2rem white space gutter */
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Navbar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    border-top: 1px solid #ccc;
+    border-bottom: 2px solid #ccc;
+}
+
+nav li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+nav li:last-child {
+    border-bottom: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #4285f4;
+    text-transform: lowercase;
+}
+
+/* Masthead */
+.masthead {
+    background-image: url('../img/masthead.jpg'); 
+    background-color: #2e7d32; /* Fallback */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 3rem 1rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Controls & Buttons */
+.controls {
+    margin-bottom: 1rem;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 100%;
+}
+
+/* Required Active Button style change */
+#active-button {
+    background-color: #4caf50;
+    color: #ffffff;
+    font-weight: bold;
+    border-color: #2e7d32;
+}
+
+/* Dynamic Content */
+#dynamic-content h1 {
+    margin-top: 0;
+}
+
+#dynamic-content img {
+    width: 100%; /* Mobile view image stretches to content limits */
+    height: auto;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Footer Icons */
+footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+footer a {
+    color: #4285f4;
+    font-size: 1.5rem;
+    margin-right: 1.2rem;
+    text-decoration: none;
+}
+
+/* =========================================
+   TABLET / DESKTOP VIEW (> 30rem)
+   ========================================= */
+
+@media (min-width: 30rem) {
+    body {
+        font-size: 1rem; /* Required Desktop Font Size */
+    }
+
+    nav ul {
+        overflow: hidden; /* Clear floats */
+        padding: 1rem 0;
+    }
+
+    /* Float nav items horizontally */
+    nav li {
+        float: left;
+        width: 25%;
+        text-align: center;
+        border-bottom: none;
+        border-right: 1px solid #eee;
+        box-sizing: border-box;
+    }
+
+    nav li:last-child {
+        border-right: none;
+    }
+
+    /* Float buttons horizontally */
+    .controls {
+        overflow: hidden; 
+    }
+
+    .btn {
+        float: left;
+        width: 33.333%;
+        margin-bottom: 0;
+    }
+
+    /* Clear dynamic content and wrap text */
+    #dynamic-content {
+        overflow: hidden;
+        margin-top: 2rem;
+    }
+
+    /* Required 25% width and text-wrapping for image */
+    #dynamic-content img {
+        float: left;
+        width: 25%;
+        margin-right: 2rem;
+        margin-bottom: 1rem;
+    }
+}
